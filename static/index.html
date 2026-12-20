@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>回声 · 商家工作台</title><link rel="stylesheet" href="/style.css"><body>
+<header><nav><div class="pair"><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#215ce1"/><path d="M7 20V11m5 13V6m6 15V9m5 10v-8" stroke="white" stroke-width="3"/></svg><strong>回声</strong><span class="tag" id="mode"></span></div>
+<div id="tabs"><button data-tab="home">经营概览</button><button data-tab="products">商品分析</button><button id="ai">智能分析</button><button data-tab="sources">数据管理</button><button data-tab="records">分析记录</button></div>
+<div class="pair"><button id="help">数据口径</button><button id="upload" class="blue">＋ 导入报表</button></div></nav></header>
+<main><div id="error" role="alert"></div>
+<div class="row title"><h1 id="title">经营概览</h1><div class="flex" id="filters"><select id="platform" aria-label="平台"></select><select id="shop" aria-label="店铺"></select><select id="month" aria-label="月份"></select><select id="period" aria-label="比较"><option>环比</option><option>同比</option></select><button id="askOpen">问数据 ↗</button></div></div>
+<div id="report" hidden><div id="warning"></div><section id="metrics"></section>
+<div class="layout" id="charts"><article><div class="row"><h2 id="chartTitle"></h2><small id="legend"></small></div><div id="chart"></div></article><article id="signal"></article></div>
+<section><div class="row"><h2 id="tableTitle"></h2><div class="switch" id="switch"><button data-dim="4">商品</button><button data-dim="2">店铺</button><button data-dim="1">平台</button></div><input id="search" hidden placeholder="查找商品或货号"></div><div id="table" class="scroll"></div><div class="row"><small id="count"></small><div id="pages"><button id="back">上一页</button> <button id="next">下一页</button></div><button id="save" class="link">导出诊断 ↓</button></div></section></div>
+<div id="sources" hidden><section id="importer" hidden><div class="bar"><h2>导入本地账本</h2><button id="close">收起</button></div>
+<p>一次选齐所有月份的订单、退款和成本表。每张表单独确认店铺及单位，导入成功后替换当前账本。</p>
+<p class="muted">Excel / CSV · 每份 ≤ 20 MB，合计 ≤ 42 MB · 只选可信文件，请先删除姓名、电话、地址等个人信息。</p>
+<input type="file" id="files" multiple accept=".csv,.xlsx,.xls"><div id="maps"></div>
+<label><input type="checkbox" id="ok">我已检查列与单位。每行是唯一已付子单，金额未重复分摊。独立退款表覆盖全部所选订单的成功退款，无记录视为未退。无数量按 1 件。</label>
+<p><button class="primary" id="submit">核对并生成诊断</button></p></section>
+
+<section><div class="row"><h2>导入核对</h2><button id="clear">清空账本</button></div><div class="scroll" id="audit"></div><p id="notes"></p></section>
+<section class="flex"><button id="demo">载入示范账本</button><a id="history" target="_blank" rel="noopener" href="/trends" hidden>零售历史数据 ↗</a><small>账本仅在本机保留两小时，刷新后需重新导入。</small></section></div>
+<section id="records" hidden></section></main>
+<dialog id="drawer"><div class="row"><h2>问数据</h2><button id="closeAI">关闭</button></div><p id="scope"></p><div id="chat"></div><form id="ask" class="flex"><input id="q" required maxlength="180" placeholder="哪个平台净收下降最多？"><button class="blue">分析</button></form><p class="row"><label><input type="checkbox" id="fast"> 快速模式</label><button id="reset" class="link">重置范围</button></p><small id="model"></small><p id="status"></p></dialog>
+<dialog id="panel"><div class="row"><h2 id="heading"></h2><button id="closePanel">关闭</button></div><div id="content"></div></dialog>
+<div id="busy" hidden>处理中…</div><script src="/app.js"></script></body></html>

@@ -1,0 +1,52 @@
+{
+  "trace": [
+    "结构化解析",
+    "查口径 · 净收",
+    "两期汇总",
+    "检查可比性",
+    "本地模型根据实查差额选工具",
+    "分组 · 商品",
+    "查售后原因",
+    "SQL 与订单汇总核对通过"
+  ],
+  "summary": "2026-04 净收 7,890.00 元。较 2026-03 变化 -1,187.00 元。变化额最小的是 抖音 / 示范店 / 棉质短袖 / T，变化 -990.00 元。按金额拆解，最大负向项为退款额，影响 -891.00 元。当前范围退款原因（按子单）尺码偏小 8 笔、颜色差异 2 笔。需核实原单。",
+  "ms": 12435.94,
+  "values": [
+    907700,
+    789000
+  ],
+  "queries": [
+    {
+      "sql": "SELECT o.m, COUNT(*) AS n, CASE WHEN COUNT(o.paid)=COUNT(*) THEN SUM(o.paid) END AS paid, CASE WHEN COUNT(o.paid-r.refund)=COUNT(*) THEN SUM(o.paid-r.refund) END AS net, CASE WHEN COUNT(r.refund)=COUNT(*) THEN SUM(r.refund) END AS refund, CASE WHEN COUNT(o.paid-r.refund-c.cost-c.fee)=COUNT(*) THEN SUM(o.paid-r.refund-c.cost-c.fee) END AS margin, CASE WHEN COUNT(c.cost)=COUNT(*) THEN SUM(c.cost) END AS cost, CASE WHEN COUNT(c.fee)=COUNT(*) THEN SUM(c.fee) END AS fee, CASE WHEN COUNT(o.qty)=COUNT(*) THEN SUM(o.qty) END AS qty, AVG(o.paid) AS avg, 100.0*(CASE WHEN COUNT(r.refund)=COUNT(*) THEN SUM(r.refund) END)/NULLIF(SUM(o.paid),0) AS rate\nFROM orders o\nLEFT JOIN returns r ON r.line=o.line\nLEFT JOIN expenses c ON c.line=o.line\nWHERE o.m IN (?,?)\nGROUP BY o.m",
+      "params": [
+        "2026-04",
+        "2026-03"
+      ],
+      "rows": 2,
+      "tool": "total",
+      "cached": false
+    },
+    {
+      "sql": "SELECT o.m, o.platform, o.shop, o.item, o.sku, CASE WHEN COUNT(o.paid-r.refund)=COUNT(*) THEN SUM(o.paid-r.refund) END AS net\nFROM orders o\nLEFT JOIN returns r ON r.line=o.line\nWHERE o.m IN (?,?)\nGROUP BY o.m, o.platform, o.shop, o.item, o.sku",
+      "params": [
+        "2026-04",
+        "2026-03"
+      ],
+      "rows": 8,
+      "tool": "groups",
+      "cached": false
+    },
+    {
+      "sql": "SELECT o.m, r.reason, COUNT(*) AS n, CASE WHEN COUNT(r.refund)=COUNT(*) THEN SUM(r.refund) END AS refund\nFROM orders o\nLEFT JOIN returns r ON r.line=o.line\nWHERE o.m IN (?,?) AND r.refund>0\nGROUP BY o.m, r.reason ORDER BY n DESC, refund DESC LIMIT 50",
+      "params": [
+        "2026-04",
+        "2026-03"
+      ],
+      "rows": 3,
+      "tool": "reasons",
+      "cached": false
+    }
+  ],
+  "seconds": 12.456374333007261,
+  "q": "到手的钱为什么少了？"
+}

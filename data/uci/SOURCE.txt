@@ -1,0 +1,6 @@
+Chen, D. (2012). Online Retail II. UCI Machine Learning Repository.
+https://doi.org/10.24432/C5CG6D
+https://archive.ics.uci.edu/static/public/502/online%2Bretail%2Bii.zip
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+本项目使用 UCI 官方压缩包内的两个年度工作表。原始表未改动。派生数据合并重叠发票，过滤价格非正和零数量记录，逐行以英镑金额四舍五入到便士。时间按原表，不做时区转换。不对外显示客户编号。
+信用单或负数行按开票月计入冲销，不与原购买月强行关联。包含运费等非商品收费项目。缺失月份和零基期不计算变化率。原始文件摘要和行数见 audit.json。使用项目环境运行 import6.py 可从工作簿重新生成数据库。
